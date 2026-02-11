@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IAU | الاستعلامات</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar glass">
+    <div class="title">
+      <h2>شاشة الاستعلامات</h2>
+      <span class="subtitle">استعراض سجل واحد + ظهور المرفقات تلقائيًا (صور/PDF/ملفات)</span>
+    </div>
+
+    <nav class="pill-nav" id="qNav">
+      <span class="indicator"></span>
+      <a class="pill-item" data-pill href="index.html">الصكوك</a>
+      <a class="pill-item active" data-pill href="queries.html">الاستعلامات</a>
+      <a class="pill-item" data-pill href="reports.html">التقارير</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card glass">
+      <div class="row">
+        <input id="qSearch" type="text" placeholder="ابحث برقم الصك/المدينة/الحي..." style="min-width:280px;">
+        <button id="qClear" class="btn ghost glow-btn" type="button">مسح</button>
+      </div>
+    </section>
+
+    <section class="q-layout">
+      <aside class="card glass">
+        <div class="card-head">
+          <h3>السجلات</h3>
+          <p class="muted-line">اضغط على سجل لعرض التفاصيل.</p>
+        </div>
+        <div id="qList" class="q-list"></div>
+      </aside>
+
+      <section class="card glass">
+        <div class="card-head">
+          <h3>تفاصيل السجل</h3>
+          <p id="qMeta" class="muted-line">—</p>
+        </div>
+
+        <div id="qDetails" class="info-grid"></div>
+
+        <div class="row" style="margin-top:12px;">
+          <button id="openMaps" class="btn info glow-btn" type="button">Google Maps</button>
+          <button id="openEarth" class="btn ghost glow-btn" type="button">Google Earth</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-head">
+          <h3>المرفقات</h3>
+          <p class="muted-line">صور تظهر مباشرة + PDF داخل إطار + روابط للملفات الأخرى.</p>
+        </div>
+
+        <div id="qAtts" class="att-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="container" style="text-align:center; color:rgba(255,255,255,.72); font-size:12px; padding-bottom:18px;">
+    © <span id="year"></span> جامعة الإمام عبدالرحمن بن فيصل
+  </footer>
+
+  <script src="queries.js"></script>
+</body>
+</html>

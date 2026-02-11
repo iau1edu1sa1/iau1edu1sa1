@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IAU | التقارير</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.6.1/dist/css/tabulator.min.css">
+  <script src="https://unpkg.com/tabulator-tables@5.6.1/dist/js/tabulator.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar glass">
+    <div class="title">
+      <h2>التقارير</h2>
+      <span class="subtitle">اختر الأعمدة التي تظهر (Checkbox) + طباعة Word Format + Page X of Y</span>
+    </div>
+
+    <nav class="pill-nav" id="rNav">
+      <span class="indicator"></span>
+      <a class="pill-item" data-pill href="index.html">الصكوك</a>
+      <a class="pill-item" data-pill href="queries.html">الاستعلامات</a>
+      <a class="pill-item active" data-pill href="reports.html">التقارير</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card glass">
+      <div class="card-head">
+        <h3>اختيار الأعمدة</h3>
+        <p class="muted-line">ضع علامة صح للأعمدة التي تريدها في التقرير والجدول.</p>
+      </div>
+
+      <div id="colChooser" class="form-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));"></div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="printReportBtn" class="btn primary glow-btn" type="button">طباعة التقرير</button>
+        <button id="exportCSVBtn" class="btn ghost glow-btn" type="button">تصدير CSV</button>
+      </div>
+      <div id="rMsg" class="msg"></div>
+    </section>
+
+    <section class="card glass">
+      <div class="card-head">
+        <h3>جدول التقرير</h3>
+        <p class="muted-line">الطباعة تعتمد على البيانات بعد الفلترة (Active rows).</p>
+      </div>
+
+      <div id="reportsTable"></div>
+    </section>
+  </main>
+
+  <footer class="container" style="text-align:center; color:rgba(255,255,255,.72); font-size:12px; padding-bottom:18px;">
+    © <span id="year"></span> جامعة الإمام عبدالرحمن بن فيصل
+  </footer>
+
+  <script src="reports.js"></script>
+</body>
+</html>
